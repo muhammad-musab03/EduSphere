@@ -1,0 +1,10 @@
+[theme]
+base = "light"
+primaryColor = "#4b535d"
+backgroundColor = "#ececed"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#252a30"
+font = "sans serif"
+
+[logger]
+level = "error"
