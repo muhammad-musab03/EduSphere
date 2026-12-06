@@ -1,66 +1,415 @@
+
 # EduSphere
 
-**A simple, modern teaching workspace for educators everywhere.**
+### An AI-Powered Teaching Workspace for Modern Educators
 
-EduSphere brings everyday classroom tasks into one Streamlit application. It is designed for school teachers, tutors, lecturers, professors and independent educators. The interface keeps routine work straightforward while optional AI tools help prepare teaching material.
+EduSphere is an AI-powered teaching and classroom management application built with Python and Streamlit. It is designed to help teachers, lecturers, tutors, and educators manage their daily academic activities through one organised platform.
 
-## Features
+EduSphere combines essential classroom management tools with AI-powered features to simplify teaching tasks, improve productivity, and support better classroom organisation.
 
-| Area | What you can do |
+---
+
+## Project Overview
+
+Managing a classroom involves several responsibilities, including student records, attendance, assessments, assignments, lesson planning, and academic progress.
+
+EduSphere brings these activities together in one application. It also integrates AI capabilities to help educators generate teaching materials and interact with their classroom information.
+
+## Key Features
+
+### 1. Student Records
+- Add and manage student records.
+- Import student information using CSV files.
+- Maintain organised student information.
+- Manage student academic marks.
+
+### 2. Daily Attendance
+- Mark students as Present, Absent, or Leave.
+- Record attendance by date.
+- Update attendance records.
+- View attendance summaries.
+
+### 3. AI Quiz Maker
+- Generate multiple-choice quizzes using AI.
+- Create questions with four answer options.
+- Review correct answers.
+- Record quiz attempts.
+- Export quizzes as PDF.
+
+### 4. AI Assignment Maker
+- Generate assignments using AI.
+- Prepare homework and classroom questions.
+- Create educational tasks and worksheets.
+- Export assignments.
+
+### 5. Class Notes
+- Upload PDF and text-based study materials.
+- Process teaching documents.
+- Ask questions about uploaded notes.
+- Retrieve relevant information using semantic search.
+
+### 6. Teacher Help Desk
+- Interact with an AI-powered teaching assistant.
+- Ask questions in natural language.
+- Get assistance with classroom information.
+- Access relevant student and academic information.
+
+### 7. Class Progress
+- Review student academic performance.
+- View class performance summaries.
+- Analyse academic results.
+- Monitor classroom progress.
+
+### 8. Lesson Planner
+- Generate structured lesson plans using AI.
+- Prepare learning objectives.
+- Organise classroom activities.
+- Create lesson preparation material.
+
+### 9. Student Report Cards
+- Generate individual student reports.
+- Review academic performance.
+- Include attendance information.
+- Export student reports as PDF.
+
+---
+
+## Technology Stack
+
+EduSphere uses the following technologies:
+
+| Technology | Purpose |
 |---|---|
-| Student Records | Add students, import a class list from CSV, view records and enter subject marks. |
-| Daily Attendance | Mark Present, Absent or Leave, update a register and review attendance summaries. |
-| Quiz Maker | Generate multiple-choice quizzes, review answers, record attempts and export student copies or answer keys as PDF. |
-| Assignment Maker | Prepare homework, worksheets, essays and projects; export as PDF or Markdown. |
-| Class Notes | Upload PDF, TXT or Markdown resources and ask questions based on those notes. |
-| Teacher Help Desk | Ask questions about saved class records and teaching notes in everyday language. |
-| Class Progress | Review class averages, subject performance and attendance patterns. |
-| Lesson Planner | Create structured lesson plans with objectives, timings, activities and homework. |
-| Student Report Cards | Export an individual student report with marks and attendance as PDF. |
+| Python | Core programming language |
+| Streamlit | Web application interface |
+| SQLite | Database management |
+| Groq API | AI model integration |
+| LangChain | AI application framework |
+| Hugging Face | Text embeddings |
+| FAISS | Vector search and retrieval |
+| Pandas | Data processing |
+| PyPDF | PDF text extraction |
+| ReportLab | PDF generation |
 
-Core student, attendance and marks workflows work without an AI key. AI features are optional and require administrator setup.
+---
 
-## Quick start
+## Project Structure
 
-1. Install Python 3.10 or newer.
-2. Create and activate a virtual environment.
-3. Install dependencies: `pip install -r requirements.txt`
-4. Start the app: `streamlit run Home.py`
-5. Open the local URL displayed by Streamlit.
-
-## Enable AI features
-
-The application uses Groq for text generation and a local sentence-transformer model for semantic search over uploaded class notes.
-
-For local development, copy `.env.example` to `.env` and set your private key. For Streamlit Community Cloud, add the values under **App → Settings → Secrets**:
-
-```toml
-GROQ_API_KEY = "your_private_api_key"
-CHAT_MODEL = "openai/gpt-oss-20b"
+```text
+EduSphere/
+│
+├── Home.py
+├── config.py
+├── database.py
+├── ui.py
+├── llm.py
+│
+├── student_service.py
+├── attendance_service.py
+├── quiz_service.py
+├── quiz_attempt_service.py
+├── assignment_service.py
+├── notes_service.py
+├── agent_service.py
+├── pdf_service.py
+├── sample_data.py
+│
+├── pages/
+│   ├── 1_Student_Records.py
+│   ├── 2_Daily_Attendance.py
+│   ├── 3_Quiz_Maker.py
+│   ├── 4_Assignment_Maker.py
+│   ├── 5_Class_Notes.py
+│   ├── 6_Teacher_Help_Desk.py
+│   ├── 7_Class_Progress.py
+│   ├── 8_Lesson_Planner.py
+│   └── 9_Student_Report_Cards.py
+│
+├── data/
+│   ├── school.db
+│   ├── sample_students.csv
+│   ├── notes/
+│   ├── sample_notes/
+│   └── vector_store/
+│
+├── tests/
+├── .streamlit/
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
 ```
 
-Never commit `.env`, API keys or `.streamlit/secrets.toml` to a public repository. The model name and API configuration are administrator settings and are not shown in the teacher-facing interface.
+---
 
-## Data and deployment
+## Installation and Setup
 
-- SQLite data is stored in `data/school.db`.
-- Uploaded teaching material is stored in `data/notes/`.
-- The local FAISS search index is stored in `data/vector_store/`.
-- Back up the database and notes before updating or redeploying.
-- Ephemeral hosting environments may reset local files. Use persistent storage or a managed database/storage service for a public production deployment with multiple users.
-- This version is a single-workspace application. It does not yet provide separate accounts, roles, or isolated databases for multiple schools or customers. Add authentication and tenant-level data separation before selling it as a hosted multi-customer service.
+Follow these steps to run EduSphere on your local machine.
 
-## Sample data
+### Step 1: Clone the Repository
 
-Use **Load sample class data** on the Home page to explore the workflows. Sample rows are added only when their roll numbers do not already exist.
+```bash
+git clone https://github.com/muhammad-musab03/EduSphere.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd EduSphere
+```
+
+### Step 2: Create a Virtual Environment
+
+For Windows:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment:
+
+```bash
+.venv\Scripts\activate
+```
+
+For macOS and Linux:
+
+```bash
+python3 -m venv .venv
+```
+
+```bash
+source .venv/bin/activate
+```
+
+### Step 3: Install Dependencies
+
+Upgrade pip:
+
+```bash
+python -m pip install --upgrade pip
+```
+
+Install the required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Groq API Configuration
+
+EduSphere uses the Groq API to provide AI-powered features such as quiz generation, assignment creation, lesson planning, and AI assistance.
+
+### Step 1: Get a Groq API Key
+
+Visit the official Groq Console:
+
+https://console.groq.com/keys
+
+Sign in and generate your API key.
+
+### Step 2: Create a .env File
+
+Create a file named `.env` in the main project directory.
+
+You can copy the example file:
+
+Windows:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+macOS / Linux:
+
+```bash
+cp .env.example .env
+```
+
+### Step 3: Add Your API Key
+
+Open `.env` and add your Groq API key:
+
+```env
+GROQ_API_KEY=your_groq_api_key_here
+CHAT_MODEL=openai/gpt-oss-20b
+TEMPERATURE=0.4
+```
+
+Replace `your_groq_api_key_here` with your actual API key.
+
+Keep your API key private. Never upload your `.env` file to GitHub.
+
+---
+
+## Run EduSphere
+
+After installing the dependencies and configuring your API key, run:
+
+```bash
+streamlit run Home.py
+```
+
+The application will start locally.
+
+Open your browser and visit:
+
+```text
+http://localhost:8501
+```
+
+To stop the application, press:
+
+```text
+Ctrl + C
+```
+
+---
+
+## How to Use
+
+1. Start EduSphere from the Home page.
+2. Load sample class data to explore the application.
+3. Manage students through Student Records.
+4. Record daily attendance.
+5. Generate quizzes using Quiz Maker.
+6. Prepare assignments using Assignment Maker.
+7. Upload teaching materials in Class Notes.
+8. Ask questions through Teacher Help Desk.
+9. Monitor academic performance in Class Progress.
+10. Generate lesson plans.
+11. Prepare individual student report cards.
+
+---
+
+## Sample Data
+
+EduSphere includes sample student information and sample teaching notes for demonstration.
+
+Use the **Load sample class data** option on the Home page to explore the application.
+
+The sample CSV file is available at:
+
+```text
+data/sample_students.csv
+```
+
+Use the same column structure when importing student records.
+
+---
+
+## Testing
+
+The project includes automated tests for selected application services and quiz response validation.
+
+Run the tests using:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+---
+
+## Data Storage
+
+EduSphere uses SQLite and local file storage.
+
+- `data/school.db` – Classroom database.
+- `data/notes/` – Uploaded teaching notes.
+- `data/sample_notes/` – Sample teaching materials.
+- `data/vector_store/` – FAISS vector index.
+- `data/sample_students.csv` – Sample student records.
+
+Keep regular backups of important data.
+
+---
 
 ## Troubleshooting
 
-- If AI tools are unavailable, confirm the API key is configured in the hosting platform's Secrets settings.
-- If PDF notes contain only scanned images, OCR is required before their text can be searched.
-- If the app is redeployed, verify that the database and notes are backed up or stored on persistent storage.
-- Check the hosting platform's application logs for technical details. User-facing pages show a short, readable error message instead of a traceback.
+### 1. Streamlit Command Not Found
 
-## Project status
+Install the project dependencies:
 
-Python syntax and basic local database/service checks should be run before each release. A successful syntax check does not replace a full browser test, deployment test or live AI API test.
+```bash
+pip install -r requirements.txt
+```
+
+Alternatively, run:
+
+```bash
+python -m streamlit run Home.py
+```
+
+### 2. Groq API Key Error
+
+Check the following:
+
+- Your `.env` file exists in the project root.
+- Your Groq API key is valid.
+- The API key is correctly configured.
+- Restart the application after updating the key.
+
+### 3. AI Features Not Working
+
+Check your internet connection, API key, account limits, and model availability.
+
+### 4. Class Notes Loading Issues
+
+The embedding model may need to download the first time it is used. Allow the download to complete.
+
+---
+
+## Security and Privacy
+
+- Never upload API keys or passwords to GitHub.
+- Do not publish private student information.
+- Keep your `.env` file private.
+- Use sample or anonymised data for demonstrations.
+- Review institutional privacy requirements before using real student records.
+
+---
+
+## Current Project Scope
+
+EduSphere is currently designed as a local classroom management and AI-assisted teaching application.
+
+It uses SQLite and local file storage. A complete multi-school account system, authentication, and role-based access management are not currently included.
+
+AI-generated content should always be reviewed by educators before being shared with students.
+
+---
+
+## Future Improvements
+
+Potential future enhancements include:
+
+- Teacher authentication and login.
+- Multiple classroom and school workspaces.
+- Role-based access management.
+- Cloud database integration.
+- Cloud-based file storage.
+- Advanced academic analytics.
+- Additional report export formats.
+- OCR support for scanned PDF documents.
+
+---
+
+## Author
+
+**Muhammad Musab**
+
+GitHub Profile:  
+https://github.com/muhammad-musab03
+
+GitHub Repository:  
+https://github.com/muhammad-musab03/EduSphere
+
+---
+
+## License
+
+No open-source license has currently been specified.
+
+All rights are reserved by the project owner unless a license is added to this repository.
